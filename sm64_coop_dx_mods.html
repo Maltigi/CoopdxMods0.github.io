@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mods | SM64 CO-OP DX</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Fredoka:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #161b33;
+            color: #e2e8f0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Bright Blue Sky Banner with Soft Clouds */
+        .sky-banner {
+            position: relative;
+            background: linear-gradient(180deg, #1b8ce8 0%, #3aa8f7 48%, #7ccbf9 82%, #bce5fc 100%);
+            overflow: hidden;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.88);
+            border-radius: 999px;
+            filter: blur(1px);
+            pointer-events: none;
+        }
+
+        .cloud::before,
+        .cloud::after {
+            content: '';
+            position: absolute;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+        }
+
+        .cloud-1 { width: 180px; height: 48px; bottom: -10px; left: 4%; opacity: 0.92; }
+        .cloud-1::before { width: 78px; height: 78px; top: -38px; left: 26px; }
+        .cloud-1::after { width: 62px; height: 62px; top: -24px; right: 28px; }
+
+        .cloud-2 { width: 240px; height: 56px; bottom: -14px; left: 28%; opacity: 0.85; }
+        .cloud-2::before { width: 98px; height: 98px; top: -46px; left: 40px; }
+        .cloud-2::after { width: 80px; height: 80px; top: -34px; right: 36px; }
+
+        .cloud-3 { width: 210px; height: 50px; bottom: -12px; right: 22%; opacity: 0.82; }
+        .cloud-3::before { width: 84px; height: 84px; top: -38px; left: 32px; }
+        .cloud-3::after { width: 66px; height: 66px; top: -28px; right: 32px; }
+
+        .cloud-4 { width: 190px; height: 52px; bottom: -8px; right: 2%; opacity: 0.95; }
+        .cloud-4::before { width: 82px; height: 82px; top: -40px; left: 24px; }
+        .cloud-4::after { width: 60px; height: 60px; top: -22px; right: 26px; }
+
+        .cloud-5 { width: 110px; height: 30px; top: 14px; left: 52%; opacity: 0.55; }
+        .cloud-5::before { width: 46px; height: 46px; top: -20px; left: 18px; }
+        .cloud-5::after { width: 36px; height: 36px; top: -14px; right: 18px; }
+
+        /* Repeating Tiled 'SM64 CO OP DX' Watermark Background */
+        .tiled-bg {
+            background-color: #171d3a;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='110' viewBox='0 0 220 110'%3E%3Cg transform='rotate(-8 110 55)' fill='none' font-family='Arial Black, Impact, sans-serif' font-weight='900'%3E%3Ctext x='18' y='44' font-size='28' fill='%232e448a' fill-opacity='0.28' letter-spacing='1'%3ESM64%3C/text%3E%3Ctext x='12' y='74' font-size='26' fill='%23243673' fill-opacity='0.28' letter-spacing='1'%3ECO%C2%B7OP%3C/text%3E%3Ctext x='118' y='70' font-size='18' fill='%233d5bb5' fill-opacity='0.26'%3EDX%3C/text%3E%3C/g%3E%3C/svg%3E");
+            background-repeat: repeat;
+            min-height: calc(100vh - 180px);
+        }
+
+        /* Retro SM64 CO-OP DX Logo Styling */
+        .logo-text-top {
+            font-family: 'Fredoka', 'Arial Black', sans-serif;
+            font-weight: 700;
+            font-size: 2rem;
+            line-height: 0.92;
+            letter-spacing: -0.02em;
+            color: #ffdd1a;
+            -webkit-text-stroke: 2.5px #102a72;
+            paint-order: stroke fill;
+            text-shadow: 0 3px 0 #102a72, 0 5px 10px rgba(0, 0, 0, 0.35);
+        }
+
+        .logo-text-bottom {
+            font-family: 'Fredoka', 'Arial Black', sans-serif;
+            font-weight: 700;
+            font-size: 1.7rem;
+            line-height: 0.95;
+            letter-spacing: -0.01em;
+            color: #4cc2ff;
+            -webkit-text-stroke: 2.2px #102a72;
+            paint-order: stroke fill;
+            text-shadow: 0 3px 0 #102a72, 0 5px 10px rgba(0, 0, 0, 0.35);
+        }
+
+        .logo-dx {
+            font-family: 'Fredoka', 'Arial Black', sans-serif;
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: #ff5b36;
+            -webkit-text-stroke: 1.8px #102a72;
+            paint-order: stroke fill;
+            text-shadow: 0 2px 0 #102a72;
+        }
+
+        /* Active Nav Tab */
+        .nav-active {
+            background-color: #18233c;
+            color: #5eead4 !important;
+            border-bottom: 2px solid #2dd4bf;
+        }
+
+        /* Custom Scrollbar inside modal */
+        .custom-scroll::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #141928;
+            border-radius: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #33415c;
+            border-radius: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #475b80;
+        }
+
+        /* Smooth modal animation */
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.95) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-pop {
+            animation: modalPop 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- Top Sky Header Banner -->
+    <header class="sky-banner">
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+        <div class="cloud cloud-4"></div>
+        <div class="cloud cloud-5"></div>
+
+        <div class="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6 h-[108px] flex items-center justify-between gap-4">
+            <!-- Empty Top-Left Sky Area (Logo Removed) -->
+            <div></div>
+
+            <!-- Right Search Input -->
+            <div class="w-full max-w-[230px] sm:max-w-[270px]">
+                <label class="relative block">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/>
+                        </svg>
+                    </span>
+                    <input
+                        id="global-search"
+                        type="text"
+                        placeholder="Search..."
+                        class="w-full bg-[#19233d]/95 text-slate-100 placeholder-slate-400 text-sm rounded-md py-2 pl-9 pr-3 border border-slate-700/70 shadow-lg focus:outline-none focus:border-sky-400 focus:ring-1 focus:ring-sky-400 transition"
+                    >
+                </label>
+            </div>
+        </div>
+    </header>
+
+    <!-- Primary Navigation Bar -->
+    <nav class="bg-[#1f2a48] border-b border-[#11182c] shadow-md">
+        <div class="max-w-[1200px] mx-auto px-2 sm:px-6 flex items-center justify-between h-[46px] overflow-x-auto">
+            <div class="flex items-center h-full shrink-0">
+                <button data-nav="wiki" onclick="navigateTo('wiki')" class="top-nav-btn px-3 sm:px-4 h-full flex items-center gap-1.5 text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition">
+                    <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+                    <span>Wiki</span>
+                </button>
+                <button data-nav="forums" onclick="navigateTo('forums')" class="top-nav-btn px-3 sm:px-4 h-full flex items-center gap-1.5 text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition">
+                    <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                    <span>Forums</span>
+                    <svg class="w-3 h-3 opacity-70" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+                </button>
+                <button data-nav="mods" onclick="navigateTo('mods')" class="top-nav-btn nav-active px-3 sm:px-4 h-full flex items-center gap-1.5 text-sm font-semibold transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    <span>Mods</span>
+                </button>
+                <button data-nav="whatsnew" onclick="navigateTo('whatsnew')" class="top-nav-btn px-3 sm:px-4 h-full flex items-center gap-1.5 text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition">
+                    <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    <span>What's new</span>
+                </button>
+                <button data-nav="home" onclick="navigateTo('home')" class="top-nav-btn px-3 sm:px-4 h-full flex items-center gap-1.5 text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 transition">
+                    <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                    <span>Home</span>
+                </button>
+            </div>
+
+            <div class="hidden sm:flex items-center gap-1 h-full shrink-0 text-sm">
+                <a href="#" class="px-3 h-full flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-white/5 transition">
+                    <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
+                    <span>Log in</span>
+                </a>
+                <a href="#" class="px-3 h-full flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-white/5 transition">
+                    <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                    <span>Register</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Secondary Sub-Navigation Bar -->
+    <div class="bg-[#151c33] border-b border-slate-800/80">
+        <div id="subnav-links" class="max-w-[1200px] mx-auto px-4 sm:px-6 h-[38px] flex items-center gap-5 text-[13px] overflow-x-auto">
+            <button onclick="navigateTo('mods')" class="text-slate-300 hover:text-sky-300 transition whitespace-nowrap">Latest reviews</button>
+            <button onclick="document.getElementById('global-search').focus()" class="text-slate-300 hover:text-sky-300 transition whitespace-nowrap">Search mods</button>
+        </div>
+    </div>
+
+    <!-- Main Content Area with Tiled Watermark Background -->
+    <main class="tiled-bg flex-1 py-5 px-4 sm:px-6">
+        <div class="max-w-[1200px] mx-auto">
+
+            <!-- ==================== MOD LIST VIEW ==================== -->
+            <div id="mod-list-view" class="page-view">
+                <!-- Page Title -->
+                <h1 class="text-2xl font-normal text-white tracking-tight mb-5 drop-shadow">Mods</h1>
+
+                <!-- Two-Column Layout -->
+                <div class="flex flex-col lg:flex-row gap-5 items-start">
+
+                    <!-- Left Sidebar (~240px) -->
+                    <aside class="w-full lg:w-[240px] shrink-0 space-y-5">
+                        <!-- Categories Card -->
+                        <div class="bg-[#252b3b]/95 border border-[#323a52] rounded-md shadow-xl overflow-hidden backdrop-blur-sm">
+                            <div class="px-4 py-2.5 border-b border-[#323a52] bg-[#212737] flex items-center gap-2 text-sm font-semibold text-slate-100">
+                                <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h10"/></svg>
+                                <span>Categories</span>
+                            </div>
+                            <ul id="categories-list" class="py-1.5 text-[13px]">
+                                <li>
+                                    <button data-cat="Resources" class="cat-btn w-full px-4 py-1.5 flex items-center justify-between text-slate-300 hover:bg-white/5 hover:text-white transition">
+                                        <span>Resources</span>
+                                        <span class="bg-[#181e2c] text-slate-400 text-[11px] font-semibold px-2 py-0.5 rounded">0</span>
+                                    </button>
+                                </li>
+                                <li>
+                                    <button data-cat="Administrative / Utility" class="cat-btn w-full px-4 py-1.5 flex items-center justify-between text-slate-300 hover:bg-white/5 hover:text-white transition">
+                                        <span class="truncate">Administrative / Utility</span>
+                                        <span class="bg-[#181e2c] text-sky-300 text-[11px] font-semibold px-2 py-0.5 rounded ml-2">1</span>
+                                    </button>
+                                </li>
+                                <li>
+                                    <button data-cat="Rom Hacks" class="cat-btn w-full px-4 py-1.5 flex items-center justify-between text-white bg-sky-500/15 border-l-2 border-sky-400 font-medium transition">
+                                        <span>Rom Hacks</span>
+                                        <span class="bg-[#141a28] text-sky-300 text-[11px] font-semibold px-2 py-0.5 rounded">1</span>
+                                    </button>
+                                </li>
+                                <li>
+                                    <button data-cat="Game Modes" class="cat-btn w-full px-4 py-1.5 flex items-center justify-between text-slate-300 hover:bg-white/5 hover:text-white transition">
+                                        <span>Game Modes</span>
+                                        <span class="bg-[#181e2c] text-slate-400 text-[11px] font-semibold px-2 py-0.5 rounded">0</span>
+                                    </button>
+                                </li>
+                                <li>
+                                    <button data-cat="Custom Characters" class="cat-btn w-full px-4 py-1.5 flex items-center justify-between text-slate-300 hover:bg-white/5 hover:text-white transition">
+                                        <span>Custom Characters</span>
+                                        <span class="bg-[#181e2c] text-slate-400 text-[11px] font-semibold px-2 py-0.5 rounded">0</span>
+                                    </button>
+                                </li>
+                                <li>
+                                    <button data-cat="Game Modifiers" class="cat-btn w-full px-4 py-1.5 flex items-center justify-between text-slate-300 hover:bg-white/5 hover:text-white transition">
+                                        <span>Game Modifiers</span>
+                                        <span class="bg-[#181e2c] text-slate-400 text-[11px] font-semibold px-2 py-0.5 rounded">0</span>
+                                    </button>
+                                </li>
+                                <li>
+                                    <button data-cat="Player Modifiers" class="cat-btn w-full px-4 py-1.5 flex items-center justify-between text-slate-300 hover:bg-white/5 hover:text-white transition">
+                                        <span>Player Modifiers</span>
+                                        <span class="bg-[#181e2c] text-slate-400 text-[11px] font-semibold px-2 py-0.5 rounded">0</span>
+                                    </button>
+                                </li>
+                                <li>
+                                    <button data-cat="Graphics / UI" class="cat-btn w-full px-4 py-1.5 flex items-center justify-between text-slate-300 hover:bg-white/5 hover:text-white transition">
+                                        <span>Graphics / UI</span>
+                                        <span class="bg-[#181e2c] text-slate-400 text-[11px] font-semibold px-2 py-0.5 rounded">0</span>
+                                    </button>
+                                </li>
+                                <li>
+                                    <button data-cat="Audio / Music" class="cat-btn w-full px-4 py-1.5 flex items-center justify-between text-slate-300 hover:bg-white/5 hover:text-white transition">
+                                        <span>Audio / Music</span>
+                                        <span class="bg-[#181e2c] text-slate-400 text-[11px] font-semibold px-2 py-0.5 rounded">0</span>
+                                    </button>
+                                </li>
+                                <li>
+                                    <button data-cat="Joke" class="cat-btn w-full px-4 py-1.5 flex items-center justify-between text-slate-300 hover:bg-white/5 hover:text-white transition">
+                                        <span>Joke</span>
+                                        <span class="bg-[#181e2c] text-slate-400 text-[11px] font-semibold px-2 py-0.5 rounded">0</span>
+                                    </button>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Top Mods Card -->
+                        <div class="bg-[#252b3b]/95 border border-[#323a52] rounded-md shadow-xl overflow-hidden backdrop-blur-sm">
+                            <div class="px-4 py-2.5 border-b border-[#323a52] bg-[#212737] flex items-center gap-2 text-sm font-semibold text-slate-100">
+                                <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <span>Top mods</span>
+                            </div>
+                            <div class="p-3.5 text-[13px] text-slate-400">
+                                <button onclick="showDetailView()" class="w-full text-left flex items-center gap-3 p-1.5 rounded hover:bg-white/5 transition group">
+                                    <div class="w-8 h-8 rounded bg-[#141926] border border-[#323d5e] flex items-center justify-center shrink-0">
+                                        <svg class="w-5 h-5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                            <line x1="5" y1="5" x2="19" y2="19"></line>
+                                            <line x1="19" y1="5" x2="5" y2="19"></line>
+                                        </svg>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <div class="text-sky-300 font-medium group-hover:underline truncate">Super Mario 64</div>
+                                        <div class="text-[11px] text-slate-400">??? · Rom Hacks</div>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <!-- Right Main Content -->
+                    <section class="flex-1 min-w-0 w-full space-y-4">
+
+                        <!-- Featured Mod Card -->
+                        <div class="bg-[#23293b]/95 border border-[#343e5c] rounded-md shadow-xl p-5 flex flex-col sm:flex-row items-start sm:items-center gap-5 backdrop-blur-sm">
+                            <button onclick="showDetailView()" class="w-24 h-24 rounded-md bg-[#141926] border border-[#39456b] shadow-inner flex items-center justify-center shrink-0 hover:border-sky-400 transition" aria-label="Open Super Mario 64">
+                                <svg class="w-16 h-16 text-slate-400/90" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                                    <line x1="10" y1="10" x2="54" y2="54"></line>
+                                    <line x1="54" y1="10" x2="10" y2="54"></line>
+                                </svg>
+                            </button>
+
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center gap-2 mb-1">
+                                    <span class="text-[11px] uppercase tracking-wider font-bold text-amber-300 bg-amber-500/15 border border-amber-400/30 px-2 py-0.5 rounded">Featured</span>
+                                </div>
+                                <h2 class="text-lg font-bold text-white leading-snug">
+                                    <button onclick="showDetailView()" class="hover:text-sky-300 transition text-left">Super Mario 64</button>
+                                </h2>
+                                <p class="text-[13.5px] text-slate-300 mt-1 leading-relaxed">
+                                    <code class="text-sky-200 bg-[#171d2f] px-1.5 py-0.5 rounded text-[12px]">Super Mario 64.zip</code> — Decompiled/extracted level geometry, textures, collision, and scripts (759 entries, ~12.2 MB compressed).
+                                </p>
+                                <div class="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-400">
+                                    <span class="text-sky-300 underline decoration-sky-400/50">???</span>
+                                    <span>·</span>
+                                    <span>Updated: <span class="text-slate-200">Today at 3:42 PM</span></span>
+                                </div>
+                                <!-- 5 Gray Stars (0 ratings) -->
+                                <div class="mt-2 flex items-center gap-0.5 text-slate-500" aria-label="0 out of 5 stars">
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pagination Strip & Filters -->
+                        <div class="flex items-center justify-between gap-3">
+                            <div class="flex items-center">
+                                <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-[#36446b] border border-[#4c5f94] text-white text-xs font-bold shadow">1</span>
+                            </div>
+
+                            <div class="relative">
+                                <button id="filters-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#2a3350] hover:bg-[#333f63] border border-[#3d4a73] text-slate-200 text-xs font-medium shadow transition">
+                                    <span>Filters</span>
+                                    <svg class="w-3.5 h-3.5 opacity-80" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+                                </button>
+                                <div id="filters-menu" class="hidden absolute right-0 mt-1.5 w-44 bg-[#20273b] border border-[#39456b] rounded-md shadow-2xl py-1 z-20 text-xs">
+                                    <div class="px-3 py-1.5 text-slate-400 font-semibold border-b border-slate-700/60">Sort by</div>
+                                    <button class="w-full text-left px-3 py-1.5 text-sky-300 bg-white/5">Last updated</button>
+                                    <button class="w-full text-left px-3 py-1.5 text-slate-300 hover:bg-white/5">Most downloaded</button>
+                                    <button class="w-full text-left px-3 py-1.5 text-slate-300 hover:bg-white/5">Top rated</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Main Mod List Panel -->
+                        <div class="bg-[#252b3b]/95 border border-[#323a52] rounded-md shadow-xl overflow-hidden backdrop-blur-sm">
+                            <div class="h-8 bg-[#344068] border-b border-[#404e7d] px-4 flex items-center justify-between text-[11px] text-slate-200/80 font-medium">
+                                <span id="mod-count-label">Showing 1 of 2 mods</span>
+                                <span id="active-filter-label" class="text-sky-200">Rom Hacks</span>
+                            </div>
+
+                            <div id="mod-list-container">
+                                <article id="sm64-mod-row" class="p-4 flex flex-col sm:flex-row sm:items-center gap-4 hover:bg-white/[0.03] transition border-b border-[#323a52]/60 last:border-b-0">
+                                    <!-- Left Square X Icon -->
+                                    <button onclick="showDetailView()" class="w-12 h-12 rounded bg-[#141926] border border-[#364266] flex items-center justify-center shrink-0 hover:border-sky-400 transition shadow" aria-label="Open Super Mario 64">
+                                        <svg class="w-8 h-8 text-slate-400/90" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                            <line x1="6" y1="6" x2="26" y2="26"></line>
+                                            <line x1="26" y1="6" x2="6" y2="26"></line>
+                                        </svg>
+                                    </button>
+
+                                    <!-- Middle Info -->
+                                    <div class="min-w-0 flex-1">
+                                        <h3 class="text-[16px] font-semibold leading-snug">
+                                            <button onclick="showDetailView()" class="text-sky-200 hover:text-white hover:underline transition text-left">
+                                                Super Mario 64
+                                            </button>
+                                        </h3>
+                                        <div class="text-[12px] text-slate-400 mt-0.5 flex flex-wrap items-center gap-1.5">
+                                            <span class="text-slate-300 font-medium">???</span>
+                                            <span>·</span>
+                                            <span>Dec 17, 2026</span>
+                                            <span>·</span>
+                                            <span class="text-sky-300/90">Rom Hacks</span>
+                                        </div>
+                                        <p class="text-[13px] text-slate-300 mt-1.5 leading-relaxed">
+                                            Extracted Super Mario 64 levels archive (759 entries, 12,811,456 bytes compressed / 12,643,104 bytes total). Includes levels such as bbh, bitdw, bitfs, bits, bob, bowser_1–3, castle_courtyard, castle_grounds, ccm, cotmc, ddd, ending, hmc, jrb, lll, pss, and more.
+                                        </p>
+                                    </div>
+
+                                    <!-- Right Stats Column -->
+                                    <div class="sm:w-[165px] shrink-0 flex sm:flex-col items-center sm:items-end justify-between gap-1 text-right pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-700/50">
+                                        <div class="flex items-center gap-2">
+                                            <div class="flex items-center gap-0.5 text-slate-500" aria-label="0 ratings">
+                                                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                            </div>
+                                            <span class="text-[11px] text-slate-400">0 ratings</span>
+                                        </div>
+                                        <div class="text-[12px] text-slate-400 flex items-center gap-3 sm:gap-2">
+                                            <span>Downloads: <strong id="list-download-count" class="text-slate-200 font-semibold">1</strong></span>
+                                            <a href="./Super%20Mario%2064.zip" download="Super Mario 64.zip" class="download-trigger text-emerald-400 hover:text-emerald-300 hover:underline font-medium transition">Download</a>
+                                        </div>
+                                        <div class="text-[12px] text-slate-400">
+                                            Updated: <span class="text-slate-200">Today at 3:42 PM</span>
+                                        </div>
+                                    </div>
+                                </article>
+
+                                <!-- Second Mod Row: Level Warp Menu (Administrative / Utility) -->
+                                <article id="warp-mod-row" class="hidden p-4 flex flex-col sm:flex-row sm:items-center gap-4 hover:bg-white/[0.03] transition border-b border-[#323a52]/60 last:border-b-0">
+                                    <button onclick="showWarpDetailView()" class="w-12 h-12 rounded bg-[#141926] border border-[#364266] flex items-center justify-center shrink-0 hover:border-sky-400 transition shadow" aria-label="Open Level Warp Menu">
+                                        <svg class="w-8 h-8 text-slate-400/90" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                            <line x1="6" y1="6" x2="26" y2="26"></line>
+                                            <line x1="26" y1="6" x2="6" y2="26"></line>
+                                        </svg>
+                                    </button>
+
+                                    <div class="min-w-0 flex-1">
+                                        <h3 class="text-[16px] font-semibold leading-snug">
+                                            <button onclick="showWarpDetailView()" class="text-sky-200 hover:text-white hover:underline transition text-left">
+                                                Level Warp Menu
+                                            </button>
+                                        </h3>
+                                        <div class="text-[12px] text-slate-400 mt-0.5 flex flex-wrap items-center gap-1.5">
+                                            <span class="text-slate-300 font-medium">???</span>
+                                            <span>·</span>
+                                            <span>Dec 17, 2026</span>
+                                            <span>·</span>
+                                            <span class="text-sky-300/90">Administrative / Utility</span>
+                                        </div>
+                                        <p class="text-[13px] text-slate-300 mt-1.5 leading-relaxed">
+                                            <code class="text-sky-200 bg-[#171d2f] px-1.5 py-0.5 rounded text-[12px]">Warps to levels.lua</code> — Press <strong>L + D-Pad Up</strong> to open a level selection menu and warp anywhere across all standard SM64 levels.
+                                        </p>
+                                    </div>
+
+                                    <div class="sm:w-[165px] shrink-0 flex sm:flex-col items-center sm:items-end justify-between gap-1 text-right pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-700/50">
+                                        <div class="flex items-center gap-2">
+                                            <div class="flex items-center gap-0.5 text-slate-500" aria-label="0 ratings">
+                                                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                            </div>
+                                            <span class="text-[11px] text-slate-400">0 ratings</span>
+                                        </div>
+                                        <div class="text-[12px] text-slate-400 flex items-center gap-3 sm:gap-2">
+                                            <span>Downloads: <strong id="warp-list-download-count" class="text-slate-200 font-semibold">1</strong></span>
+                                            <a href="./Warps%20to%20levels.lua" download="Warps to levels.lua" class="warp-download-trigger text-emerald-400 hover:text-emerald-300 hover:underline font-medium transition">Download</a>
+                                        </div>
+                                        <div class="text-[12px] text-slate-400">
+                                            Updated: <span class="text-slate-200">Today at 4:04 PM</span>
+                                        </div>
+                                    </div>
+                                </article>
+                            </div>
+
+                            <!-- Empty state message if another category is clicked -->
+                            <div id="empty-state" class="hidden p-8 text-center text-sm text-slate-400">
+                                No mods listed in this category yet. Click <button onclick="selectCategory('Rom Hacks')" class="text-sky-300 underline">Rom Hacks</button> or <button onclick="selectCategory('Administrative / Utility')" class="text-sky-300 underline">Administrative / Utility</button> to view mods.
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- ==================== FULL-PAGE MOD DETAIL VIEW ==================== -->
+            <div id="mod-detail-view" class="hidden space-y-4">
+                <!-- Header Row: X Icon + Title + Author/Date + Download Button -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <div class="w-12 h-12 rounded bg-[#141926]/95 border border-[#3a4668] flex items-center justify-center shrink-0 shadow-md">
+                            <svg class="w-9 h-9 text-slate-400/90" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                                <line x1="6" y1="6" x2="30" y2="30"></line>
+                                <line x1="30" y1="6" x2="6" y2="30"></line>
+                            </svg>
+                        </div>
+                        <div class="min-w-0">
+                            <h1 class="text-2xl font-normal text-white leading-tight truncate drop-shadow">Super Mario 64</h1>
+                            <div class="flex flex-wrap items-center gap-2 text-[13px] text-slate-300 mt-0.5">
+                                <span class="inline-flex items-center gap-1">
+                                    <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                                    <span>???</span>
+                                </span>
+                                <span class="text-slate-500">·</span>
+                                <span class="inline-flex items-center gap-1">
+                                    <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                    <span>Dec 17, 2026</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a
+                        href="./Super%20Mario%2064.zip"
+                        download="Super Mario 64.zip"
+                        class="download-trigger inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-[#62a957] hover:bg-[#56994c] border border-[#72bc66] text-white text-sm font-semibold shadow-lg transition shrink-0"
+                    >
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                        <span>Download</span>
+                    </a>
+                </div>
+
+                <!-- Breadcrumb -->
+                <nav class="flex flex-wrap items-center gap-1.5 text-[13px] text-slate-300" aria-label="Breadcrumb">
+                    <button onclick="showListView()" class="hover:text-sky-300 transition">Home</button>
+                    <span class="text-slate-500">›</span>
+                    <button onclick="showListView()" class="hover:text-sky-300 transition">Mods</button>
+                    <span class="text-slate-500">›</span>
+                    <button onclick="showListView()" class="hover:text-sky-300 transition">Rom Hacks</button>
+                    <span class="text-slate-500">›</span>
+                    <span class="text-white font-semibold">Levels</span>
+                </nav>
+
+                <!-- Tab Bar -->
+                <div class="border-b border-slate-500/40 flex items-center gap-1 overflow-x-auto text-[13.5px]">
+                    <button data-tab="overview" class="detail-tab px-4 py-2.5 font-medium text-[#5eead4] border-b-2 border-[#4ade80] whitespace-nowrap transition">Overview</button>
+                    <button data-tab="updates" class="detail-tab px-4 py-2.5 font-medium text-slate-300 hover:text-white border-b-2 border-transparent whitespace-nowrap transition">Updates (0)</button>
+                    <button data-tab="reviews" class="detail-tab px-4 py-2.5 font-medium text-slate-300 hover:text-white border-b-2 border-transparent whitespace-nowrap transition">Reviews (0)</button>
+                    <button data-tab="history" class="detail-tab px-4 py-2.5 font-medium text-slate-300 hover:text-white border-b-2 border-transparent whitespace-nowrap transition">History</button>
+                    <button data-tab="discussion" class="detail-tab px-4 py-2.5 font-medium text-slate-300 hover:text-white border-b-2 border-transparent whitespace-nowrap transition">Discussion</button>
+                </div>
+
+                <!-- Two-Column Detail Body -->
+                <div class="bg-[#23293d]/95 border border-[#343e5c] rounded-md shadow-2xl overflow-hidden flex flex-col lg:flex-row backdrop-blur-sm">
+                    <!-- Left Main Panel -->
+                    <div class="flex-1 min-w-0 p-5 sm:p-6">
+                        <!-- Overview Tab Panel -->
+                        <div id="tab-overview" class="tab-panel space-y-5 text-[13.5px] text-slate-200 leading-relaxed">
+                            <div class="font-mono text-[12.5px] text-slate-200 bg-[#171d2f]/80 border border-[#2f3a59] rounded-md p-4 overflow-x-auto">
+                                <div class="text-slate-300 font-semibold mb-1">Collection Metadata</div>
+                                <div>Name: Super Mario 64.zip</div>
+                                <div>MIME type: application/zip</div>
+                                <div>Compressed size: 12,811,456 bytes</div>
+                                <div>Entries: 759</div>
+                                <div>Total size: 12,643,104 bytes</div>
+                                <div class="mt-3 text-slate-300 font-semibold">Contents:</div>
+                                <ul class="mt-1 space-y-0.5 text-slate-300/95">
+                                    <li>- Super Mario 64/ (directory)</li>
+                                    <li>- Super Mario 64/levels/ (directory)</li>
+                                    <li>- Super Mario 64/levels/bbh/ (directory)</li>
+                                    <li>- Super Mario 64/levels/bbh/areas/ (directory)</li>
+                                    <li>- Super Mario 64/levels/bbh/areas/1/ (directory)</li>
+                                    <li>- Super Mario 64/levels/bbh/areas/1/collision.inc.c (116153 bytes)</li>
+                                    <li>- Super Mario 64/levels/bbh/areas/1/geo.inc.c (20476 bytes)</li>
+                                    <li>- Super Mario 64/levels/bbh/areas/1/macro.inc.c (2152 bytes)</li>
+                                    <li>- Super Mario 64/levels/bbh/areas/1/model.inc.c (7509 bytes)</li>
+                                    <li>- Super Mario 64/levels/bbh/areas/1/room.inc.c (12939 bytes)</li>
+                                    <li>- Super Mario 64/levels/bbh/bbh_texture_03033400_001C3890_seg3.png (981 bytes)</li>
+                                    <li>- Super Mario 64/levels/bbh/geo.inc.c (41826 bytes)</li>
+                                    <li>- Super Mario 64/levels/bitdw/ (directory)</li>
+                                    <li>- Super Mario 64/levels/bitfs/ (directory)</li>
+                                    <li>- Super Mario 64/levels/bits/ (directory)</li>
+                                    <li>- Super Mario 64/levels/bob/ (directory)</li>
+                                    <li>- Super Mario 64/levels/bowser_1/ (directory)</li>
+                                    <li>- Super Mario 64/levels/bowser_2/ (directory)</li>
+                                    <li>- Super Mario 64/levels/bowser_3/ (directory)</li>
+                                    <li>- Super Mario 64/levels/castle_courtyard/ (directory)</li>
+                                    <li>- Super Mario 64/levels/castle_grounds/ (directory)</li>
+                                    <li>- Super Mario 64/levels/ccm/ (directory)</li>
+                                    <li>- Super Mario 64/levels/cotmc/ (directory)</li>
+                                    <li>- Super Mario 64/levels/ddd/ (directory)</li>
+                                    <li>- Super Mario 64/levels/ending/ (directory)</li>
+                                    <li>- Super Mario 64/levels/hmc/ (directory)</li>
+                                    <li>- Super Mario 64/levels/jrb/ (directory)</li>
+                                    <li>- Super Mario 64/levels/lll/ (directory)</li>
+                                    <li>- Super Mario 64/levels/pss/ (directory)</li>
+                                </ul>
+                            </div>
+
+                            <p class="text-slate-300">
+                                This is the complete <strong>Super Mario 64</strong> archive containing full level configurations, meshes, collision geometry, script entry files, and seg3/seg8 textures for BBH, BITDW, BITFS, BITS, BOB, Bowser 1–3, Castle Courtyard, Castle Grounds, CCM, COTMC, DDD, Ending, HMC, JRB, LLL, PSS, and more.
+                            </p>
+
+                            <div>
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2.5">
+                                    <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Included Level Directories</h3>
+                                    <input
+                                        id="dir-search"
+                                        type="text"
+                                        placeholder="Filter levels..."
+                                        class="bg-[#141928] border border-[#323d5e] rounded px-2.5 py-1 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-sky-400"
+                                    >
+                                </div>
+                                <div id="dir-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
+                            </div>
+                        </div>
+
+                        <!-- Updates Tab Panel -->
+                        <div id="tab-updates" class="tab-panel hidden py-10 text-center text-sm text-slate-400">
+                            No updates have been posted for <strong class="text-slate-200">Super Mario 64</strong> yet.
+                        </div>
+
+                        <!-- Reviews Tab Panel -->
+                        <div id="tab-reviews" class="tab-panel hidden py-10 text-center text-sm text-slate-400">
+                            There are no reviews yet.
+                        </div>
+
+                        <!-- History Tab Panel -->
+                        <div id="tab-history" class="tab-panel hidden space-y-3 text-sm">
+                            <div class="bg-[#171d2f] border border-[#2f3a59] rounded-md p-3.5 flex items-center justify-between gap-4">
+                                <div>
+                                    <div class="text-slate-100 font-semibold">Initial release (Super Mario 64.zip)</div>
+                                    <div class="text-xs text-slate-400 mt-0.5">Released by ??? · Dec 17, 2026</div>
+                                </div>
+                                <div class="text-xs text-slate-400 font-mono shrink-0">12.2 MB</div>
+                            </div>
+                        </div>
+
+                        <!-- Discussion Tab Panel -->
+                        <div id="tab-discussion" class="tab-panel hidden py-10 text-center text-sm text-slate-400">
+                            No discussion posts yet.
+                        </div>
+                    </div>
+
+                    <!-- Right Sidebar Panel -->
+                    <aside class="w-full lg:w-[270px] shrink-0 bg-[#1f2538]/90 border-t lg:border-t-0 lg:border-l border-[#343e5c] p-5 space-y-6 text-[13px]">
+                        <!-- Info Rows -->
+                        <dl class="space-y-2.5">
+                            <div class="flex items-center justify-between gap-3">
+                                <dt class="text-sky-300/90">Author:</dt>
+                                <dd class="text-slate-100 font-medium">???</dd>
+                            </div>
+                            <div class="flex items-center justify-between gap-3">
+                                <dt class="text-sky-300/90">Downloads:</dt>
+                                <dd id="detail-download-count" class="text-slate-100 font-medium">1</dd>
+                            </div>
+                            <div class="flex items-center justify-between gap-3">
+                                <dt class="text-sky-300/90">Views:</dt>
+                                <dd class="text-slate-100 font-medium">24</dd>
+                            </div>
+                            <div class="flex items-center justify-between gap-3">
+                                <dt class="text-sky-300/90">First release:</dt>
+                                <dd class="text-slate-100">Dec 17, 2026</dd>
+                            </div>
+                            <div class="flex items-center justify-between gap-3">
+                                <dt class="text-sky-300/90">Last update:</dt>
+                                <dd class="text-slate-100">Today at 3:42 PM</dd>
+                            </div>
+                        </dl>
+
+                        <!-- Ratings Section -->
+                        <div class="pt-4 border-t border-[#323d5e]">
+                            <h3 class="text-slate-200 font-semibold mb-2">Ratings</h3>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <div class="flex items-center gap-0.5 text-slate-500" aria-label="0 out of 5 stars">
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                </div>
+                                <span class="text-xs text-slate-400">0 ratings</span>
+                            </div>
+
+                            <!-- Rating Breakdown Bars (All 0%) -->
+                            <div class="space-y-2 text-xs">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-11 text-sky-300/90 shrink-0">5 star</span>
+                                    <div class="flex-1 h-3.5 rounded-sm bg-[#2c3658] overflow-hidden"><div class="h-full bg-[#62a957]" style="width:0%"></div></div>
+                                    <span class="w-7 text-right text-slate-300 shrink-0">0%</span>
+                                </div>
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-11 text-sky-300/90 shrink-0">4 star</span>
+                                    <div class="flex-1 h-3.5 rounded-sm bg-[#2c3658] overflow-hidden"><div class="h-full bg-[#62a957]" style="width:0%"></div></div>
+                                    <span class="w-7 text-right text-slate-300 shrink-0">0%</span>
+                                </div>
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-11 text-sky-300/90 shrink-0">3 star</span>
+                                    <div class="flex-1 h-3.5 rounded-sm bg-[#2c3658] overflow-hidden"><div class="h-full bg-[#62a957]" style="width:0%"></div></div>
+                                    <span class="w-7 text-right text-slate-300 shrink-0">0%</span>
+                                </div>
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-11 text-sky-300/90 shrink-0">2 star</span>
+                                    <div class="flex-1 h-3.5 rounded-sm bg-[#2c3658] overflow-hidden"><div class="h-full bg-[#62a957]" style="width:0%"></div></div>
+                                    <span class="w-7 text-right text-slate-300 shrink-0">0%</span>
+                                </div>
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-11 text-sky-300/90 shrink-0">1 star</span>
+                                    <div class="flex-1 h-3.5 rounded-sm bg-[#2c3658] overflow-hidden"><div class="h-full bg-[#62a957]" style="width:0%"></div></div>
+                                    <span class="w-7 text-right text-slate-300 shrink-0">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+
+            <!-- ==================== LEVEL WARP MENU DETAIL VIEW ==================== -->
+            <div id="warp-detail-view" class="page-view hidden space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <div class="w-12 h-12 rounded bg-[#141926]/95 border border-[#3a4668] flex items-center justify-center shrink-0 shadow-md">
+                            <svg class="w-9 h-9 text-slate-400/90" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                                <line x1="6" y1="6" x2="30" y2="30"></line>
+                                <line x1="30" y1="6" x2="6" y2="30"></line>
+                            </svg>
+                        </div>
+                        <div class="min-w-0">
+                            <h1 class="text-2xl font-normal text-white leading-tight truncate drop-shadow">Level Warp Menu</h1>
+                            <div class="flex flex-wrap items-center gap-2 text-[13px] text-slate-300 mt-0.5">
+                                <span>???</span>
+                                <span class="text-slate-500">·</span>
+                                <span>Dec 17, 2026</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a
+                        href="./Warps%20to%20levels.lua"
+                        download="Warps to levels.lua"
+                        class="warp-download-trigger inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-[#62a957] hover:bg-[#56994c] border border-[#72bc66] text-white text-sm font-semibold shadow-lg transition shrink-0"
+                    >
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                        <span>Download</span>
+                    </a>
+                </div>
+
+                <nav class="flex flex-wrap items-center gap-1.5 text-[13px] text-slate-300" aria-label="Breadcrumb">
+                    <button onclick="navigateTo('home')" class="hover:text-sky-300 transition">Home</button>
+                    <span class="text-slate-500">›</span>
+                    <button onclick="navigateTo('mods')" class="hover:text-sky-300 transition">Mods</button>
+                    <span class="text-slate-500">›</span>
+                    <button onclick="navigateTo('mods'); selectCategory('Administrative / Utility');" class="hover:text-sky-300 transition">Administrative / Utility</button>
+                    <span class="text-slate-500">›</span>
+                    <span class="text-white font-semibold">Level Warp Menu</span>
+                </nav>
+
+                <div class="bg-[#23293d]/95 border border-[#343e5c] rounded-md shadow-2xl overflow-hidden flex flex-col lg:flex-row backdrop-blur-sm">
+                    <div class="flex-1 min-w-0 p-5 sm:p-6 space-y-4 text-[13.5px] text-slate-200 leading-relaxed">
+                        <p>
+                            Press <strong>L + D-Pad Up</strong> to open a level selection menu and warp anywhere! While open, use the <strong>D-Pad</strong> to scroll through the list, <strong>A</strong> to warp, and <strong>B</strong> to close.
+                        </p>
+                        <div class="font-mono text-[12.5px] text-slate-200 bg-[#171d2f]/80 border border-[#2f3a59] rounded-md p-4">
+                            <div class="text-slate-300 font-semibold mb-1">Mod Info</div>
+                            <div>File: Warps to levels.lua</div>
+                            <div>Type: sm64coopdx Lua Script</div>
+                            <div>Levels included: 31 entries (Castle Grounds, Courses 1–15, Bowser stages, Cap &amp; Secret stages)</div>
+                            <div>Toggle: L + D-Pad Up</div>
+                        </div>
+                    </div>
+
+                    <aside class="w-full lg:w-[270px] shrink-0 bg-[#1f2538]/90 border-t lg:border-t-0 lg:border-l border-[#343e5c] p-5 space-y-4 text-[13px]">
+                        <dl class="space-y-2.5">
+                            <div class="flex items-center justify-between gap-3">
+                                <dt class="text-sky-300/90">Author:</dt>
+                                <dd class="text-slate-100 font-medium">???</dd>
+                            </div>
+                            <div class="flex items-center justify-between gap-3">
+                                <dt class="text-sky-300/90">Downloads:</dt>
+                                <dd id="warp-detail-download-count" class="text-slate-100 font-medium">1</dd>
+                            </div>
+                            <div class="flex items-center justify-between gap-3">
+                                <dt class="text-sky-300/90">First release:</dt>
+                                <dd class="text-slate-100">Dec 17, 2026</dd>
+                            </div>
+                            <div class="flex items-center justify-between gap-3">
+                                <dt class="text-sky-300/90">Last update:</dt>
+                                <dd class="text-slate-100">Today at 4:04 PM</dd>
+                            </div>
+                        </dl>
+                    </aside>
+                </div>
+            </div>
+
+            <!-- ==================== WHAT'S NEW VIEW ==================== -->
+            <div id="whatsnew-view" class="page-view hidden space-y-4">
+                <h1 class="text-2xl font-normal text-white tracking-tight drop-shadow">What's new</h1>
+
+                <!-- Horizontal Tab Strip -->
+                <div class="border-b border-slate-500/40 flex items-center gap-1 overflow-x-auto text-[13.5px]">
+                    <button data-wn="all" class="wn-tab px-3.5 py-2.5 font-medium text-[#5eead4] border-b-2 border-[#4ade80] whitespace-nowrap transition">What's new</button>
+                    <button data-wn="featured" class="wn-tab px-3.5 py-2.5 font-medium text-slate-300 hover:text-white border-b-2 border-transparent whitespace-nowrap transition">Featured content</button>
+                    <button data-wn="posts" class="wn-tab px-3.5 py-2.5 font-medium text-slate-300 hover:text-white border-b-2 border-transparent whitespace-nowrap transition">New posts</button>
+                    <button data-wn="media" class="wn-tab px-3.5 py-2.5 font-medium text-slate-300 hover:text-white border-b-2 border-transparent whitespace-nowrap transition">New media</button>
+                    <button data-wn="mediacomments" class="wn-tab px-3.5 py-2.5 font-medium text-slate-300 hover:text-white border-b-2 border-transparent whitespace-nowrap transition">New media comments</button>
+                    <button data-wn="newmods" class="wn-tab px-3.5 py-2.5 font-medium text-slate-300 hover:text-white border-b-2 border-transparent whitespace-nowrap transition">New mods</button>
+                    <button data-wn="activity" class="wn-tab px-3.5 py-2.5 font-medium text-slate-300 hover:text-white border-b-2 border-transparent whitespace-nowrap transition">Latest activity</button>
+                </div>
+
+                <div class="flex flex-col lg:flex-row gap-5 items-start">
+                    <!-- Main Column -->
+                    <section class="flex-1 min-w-0 w-full space-y-4">
+                        <div class="bg-[#252b3b]/95 border border-[#323a52] rounded-md shadow-xl overflow-hidden backdrop-blur-sm">
+                            <div class="px-4 py-2.5 bg-[#2a3350] border-b border-[#3a466b] flex items-center justify-between text-[13px] font-semibold text-slate-100">
+                                <span id="wn-card-title">Latest posts</span>
+                                <span class="text-[11px] font-normal text-slate-300/80">1 thread</span>
+                            </div>
+
+                            <!-- Thread Row: Moder apply -->
+                            <div id="wn-thread-row" class="p-4 flex flex-col sm:flex-row sm:items-center gap-4 hover:bg-white/[0.03] transition border-b border-[#323a52]/60 last:border-b-0">
+                                <!-- Dark Square X Avatar -->
+                                <button onclick="showThreadView()" class="w-10 h-10 rounded-full bg-[#141926] border border-[#364266] flex items-center justify-center shrink-0 hover:border-sky-400 transition" aria-label="Open Moder apply thread">
+                                    <svg class="w-5 h-5 text-slate-400/90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                        <line x1="5" y1="5" x2="19" y2="19"></line>
+                                        <line x1="19" y1="5" x2="5" y2="19"></line>
+                                    </svg>
+                                </button>
+
+                                <!-- Title & Meta -->
+                                <div class="min-w-0 flex-1">
+                                    <h3 class="text-[15.5px] font-semibold leading-snug">
+                                        <button onclick="showThreadView()" class="text-sky-200 hover:text-white hover:underline transition text-left">Moder apply</button>
+                                    </h3>
+                                    <div class="text-[12px] text-slate-400 mt-0.5 flex flex-wrap items-center gap-1.5">
+                                        <span class="text-slate-300 font-medium">???</span>
+                                        <span>·</span>
+                                        <span>Today at 3:40 PM</span>
+                                        <span>·</span>
+                                        <button onclick="navigateTo('forums')" class="text-sky-300/90 hover:underline">Apply for Modder Status</button>
+                                    </div>
+                                </div>
+
+                                <!-- Replies / Views -->
+                                <div class="flex sm:flex-col items-center sm:items-end gap-4 sm:gap-0.5 text-[12px] text-slate-400 sm:w-[95px] shrink-0">
+                                    <div class="flex items-center justify-between gap-3 w-full sm:w-auto">
+                                        <span>Replies:</span>
+                                        <span class="text-slate-100 font-medium">1</span>
+                                    </div>
+                                    <div class="flex items-center justify-between gap-3 w-full sm:w-auto">
+                                        <span>Views:</span>
+                                        <span class="text-slate-100 font-medium">24</span>
+                                    </div>
+                                </div>
+
+                                <!-- Last Post Info -->
+                                <div class="flex items-center gap-2.5 sm:w-[175px] sm:justify-end shrink-0 text-right border-t sm:border-t-0 border-slate-700/50 pt-2 sm:pt-0">
+                                    <div class="text-[12px] leading-snug">
+                                        <div class="text-slate-300">Today at 3:45 PM</div>
+                                        <div class="text-sky-300 font-medium">Administrator</div>
+                                    </div>
+                                    <div class="w-7 h-7 rounded-full bg-[#7c2d12] border border-amber-400/50 flex items-center justify-center text-[11px] font-bold text-amber-200 shrink-0">A</div>
+                                </div>
+                            </div>
+
+                            <div id="wn-empty-state" class="hidden p-8 text-center text-sm text-slate-400">
+                                Nothing else posted in this section yet.
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Right Sidebar -->
+                    <aside class="w-full lg:w-[270px] shrink-0 space-y-5">
+                        <!-- Featured Content -->
+                        <div class="bg-[#252b3b]/95 border border-[#323a52] rounded-md shadow-xl overflow-hidden backdrop-blur-sm">
+                            <div class="px-4 py-2.5 border-b border-[#323a52] bg-[#212737] flex items-center gap-2 text-sm font-semibold text-slate-100">
+                                <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                                <span>Featured content</span>
+                            </div>
+                            <div class="p-3.5">
+                                <button onclick="showDetailView()" class="w-full text-left flex items-start gap-3 p-1.5 rounded hover:bg-white/5 transition group">
+                                    <div class="w-10 h-10 rounded bg-[#141926] border border-[#323d5e] flex items-center justify-center shrink-0">
+                                        <svg class="w-6 h-6 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                            <line x1="5" y1="5" x2="19" y2="19"></line>
+                                            <line x1="19" y1="5" x2="5" y2="19"></line>
+                                        </svg>
+                                    </div>
+                                    <div class="min-w-0 flex-1">
+                                        <div class="text-sky-200 font-medium text-[13px] group-hover:underline truncate">Super Mario 64</div>
+                                        <div class="text-[11px] text-slate-400 mt-0.5">??? · Updated: Today at 3:42 PM</div>
+                                        <div class="mt-1 flex items-center gap-0.5 text-slate-500">
+                                            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                        </div>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Trending Content -->
+                        <div class="bg-[#252b3b]/95 border border-[#323a52] rounded-md shadow-xl overflow-hidden backdrop-blur-sm">
+                            <div class="px-4 py-2.5 border-b border-[#323a52] bg-[#212737] flex items-center gap-2 text-sm font-semibold text-slate-100">
+                                <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                                <span>Trending content</span>
+                            </div>
+                            <div class="p-3.5">
+                                <button onclick="showDetailView()" class="w-full text-left flex items-start gap-3 p-1.5 rounded hover:bg-white/5 transition group">
+                                    <div class="w-10 h-10 rounded bg-[#141926] border border-[#323d5e] flex items-center justify-center shrink-0">
+                                        <svg class="w-6 h-6 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                            <line x1="5" y1="5" x2="19" y2="19"></line>
+                                            <line x1="19" y1="5" x2="5" y2="19"></line>
+                                        </svg>
+                                    </div>
+                                    <div class="min-w-0 flex-1">
+                                        <div class="text-sky-200 font-medium text-[13px] group-hover:underline truncate">Mod 'Super Mario 64'</div>
+                                        <div class="text-[11px] text-slate-400 mt-0.5">??? · Updated: Today at 3:42 PM</div>
+                                        <div class="mt-1 flex items-center gap-0.5 text-slate-500">
+                                            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                        </div>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+
+            <!-- ==================== THREAD DETAIL VIEW (Moder apply) ==================== -->
+            <div id="thread-detail-view" class="page-view hidden space-y-4">
+                <div>
+                    <h1 class="text-2xl font-normal text-white drop-shadow">Moder apply</h1>
+                    <div class="text-[13px] text-slate-300 mt-1 flex flex-wrap items-center gap-2">
+                        <span>Thread starter: <strong class="text-sky-300">???</strong></span>
+                        <span class="text-slate-500">·</span>
+                        <span>Start date: Today at 3:40 PM</span>
+                    </div>
+                </div>
+
+                <!-- Breadcrumb -->
+                <nav class="flex flex-wrap items-center gap-1.5 text-[13px] text-slate-300" aria-label="Breadcrumb">
+                    <button onclick="navigateTo('home')" class="hover:text-sky-300 transition">Home</button>
+                    <span class="text-slate-500">›</span>
+                    <button onclick="navigateTo('forums')" class="hover:text-sky-300 transition">Forums</button>
+                    <span class="text-slate-500">›</span>
+                    <span class="text-white font-semibold">Apply for Modder Status</span>
+                </nav>
+
+                <!-- Post #1: ??? -->
+                <article class="bg-[#23293d]/95 border border-[#343e5c] rounded-md shadow-xl overflow-hidden flex flex-col sm:flex-row backdrop-blur-sm">
+                    <div class="sm:w-[175px] shrink-0 bg-[#1c2235] p-4 flex sm:flex-col items-center gap-3 sm:text-center border-b sm:border-b-0 sm:border-r border-[#323d5e]">
+                        <div class="w-16 h-16 rounded-full bg-[#141926] border border-[#39456b] flex items-center justify-center shrink-0">
+                            <svg class="w-9 h-9 text-slate-400/90" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                <line x1="7" y1="7" x2="29" y2="29"></line>
+                                <line x1="29" y1="7" x2="7" y2="29"></line>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-sky-300 font-semibold text-sm">???</div>
+                            <div class="text-[11px] text-slate-400 mt-0.5">Member</div>
+                        </div>
+                    </div>
+                    <div class="flex-1 min-w-0 flex flex-col">
+                        <div class="px-4 py-2 border-b border-[#323d5e]/70 flex items-center justify-between text-[11.5px] text-slate-400">
+                            <span>Today at 3:40 PM</span>
+                            <span>#1</span>
+                        </div>
+                        <div class="p-4 sm:p-5 text-[14px] text-slate-200 leading-relaxed space-y-4">
+                            <p>Hey, I'd like to apply for modder status. Here is the mod archive I'm showcasing:</p>
+
+                            <!-- Embedded Mod Showcase Card -->
+                            <button onclick="showDetailView()" class="w-full text-left bg-[#171d2f] hover:bg-[#1c243b] border border-[#344068] hover:border-sky-400/70 rounded-md p-4 flex items-center gap-4 transition group">
+                                <div class="w-14 h-14 rounded bg-[#141926] border border-[#364266] flex items-center justify-center shrink-0">
+                                    <svg class="w-9 h-9 text-slate-400/90" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                        <line x1="7" y1="7" x2="29" y2="29"></line>
+                                        <line x1="29" y1="7" x2="7" y2="29"></line>
+                                    </svg>
+                                </div>
+                                <div class="min-w-0 flex-1">
+                                    <div class="text-sky-200 font-semibold text-[15px] group-hover:underline">Super Mario 64</div>
+                                    <div class="text-xs text-slate-400 mt-0.5 font-mono">Super Mario 64.zip · 12.8 MB · 759 entries</div>
+                                    <div class="text-xs text-slate-300 mt-1">Full level configs, meshes, collision geometry, scripts, and seg3/seg8 textures.</div>
+                                </div>
+                                <span class="hidden sm:inline-block text-xs font-semibold text-emerald-400 shrink-0">View mod →</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Post #2: Administrator -->
+                <article class="bg-[#23293d]/95 border border-[#343e5c] rounded-md shadow-xl overflow-hidden flex flex-col sm:flex-row backdrop-blur-sm">
+                    <div class="sm:w-[175px] shrink-0 bg-[#1c2235] p-4 flex sm:flex-col items-center gap-3 sm:text-center border-b sm:border-b-0 sm:border-r border-[#323d5e]">
+                        <div class="w-16 h-16 rounded-full bg-[#7c2d12] border-2 border-amber-400/70 flex items-center justify-center text-2xl font-bold text-amber-200 shrink-0">A</div>
+                        <div>
+                            <div class="text-amber-300 font-semibold text-sm">Administrator</div>
+                            <span class="inline-block mt-1 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded bg-red-600/90 text-white border border-red-400/50">Administrator</span>
+                        </div>
+                    </div>
+                    <div class="flex-1 min-w-0 flex flex-col">
+                        <div class="px-4 py-2 border-b border-[#323d5e]/70 flex items-center justify-between text-[11.5px] text-slate-400">
+                            <span>Today at 3:45 PM</span>
+                            <span>#2</span>
+                        </div>
+                        <div class="p-4 sm:p-5 text-[14.5px] text-slate-100 leading-relaxed">
+                            Alright bet
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- ==================== FORUMS VIEW ==================== -->
+            <div id="forums-view" class="page-view hidden space-y-5">
+                <h1 class="text-2xl font-normal text-white tracking-tight drop-shadow">Forums</h1>
+
+                <div class="bg-[#252b3b]/95 border border-[#323a52] rounded-md shadow-xl overflow-hidden backdrop-blur-sm">
+                    <div class="px-4 py-2.5 bg-[#2a3350] border-b border-[#3a466b] text-sm font-semibold text-slate-100">
+                        Modding & Community
+                    </div>
+
+                    <!-- Node: Apply for Modder Status -->
+                    <div class="p-4 flex flex-col sm:flex-row sm:items-center gap-4 hover:bg-white/[0.03] transition border-b border-[#323a52]/60">
+                        <div class="w-10 h-10 rounded bg-[#1a2238] border border-[#344269] flex items-center justify-center text-sky-400 shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <button onclick="showThreadView()" class="text-[15.5px] font-semibold text-sky-200 hover:text-white hover:underline transition text-left">Apply for Modder Status</button>
+                            <p class="text-[12.5px] text-slate-400 mt-0.5">Showcase your mod archive to request modder status.</p>
+                        </div>
+                        <div class="flex sm:flex-col items-center sm:items-end gap-4 sm:gap-0.5 text-[12px] text-slate-400 sm:w-[100px] shrink-0">
+                            <div>Threads: <span class="text-slate-100 font-medium">1</span></div>
+                            <div>Messages: <span class="text-slate-100 font-medium">2</span></div>
+                        </div>
+                        <div class="sm:w-[200px] shrink-0 text-[12px] leading-snug border-t sm:border-t-0 border-slate-700/50 pt-2 sm:pt-0">
+                            <button onclick="showThreadView()" class="text-sky-200 hover:underline font-medium block truncate">Moder apply</button>
+                            <div class="text-slate-400">Today at 3:45 PM · <span class="text-amber-300">Administrator</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== WIKI VIEW ==================== -->
+            <div id="wiki-view" class="page-view hidden space-y-5">
+                <h1 class="text-2xl font-normal text-white tracking-tight drop-shadow">Wiki</h1>
+
+                <div class="bg-[#252b3b]/95 border border-[#323a52] rounded-md shadow-xl p-5 sm:p-6 space-y-4 backdrop-blur-sm">
+                    <h2 class="text-lg font-semibold text-white">Documentation</h2>
+                    <p class="text-[13.5px] text-slate-300 leading-relaxed">
+                        Quick reference for installing and organizing <code class="text-sky-200 bg-[#171d2f] px-1.5 py-0.5 rounded text-[12px]">Super Mario 64.zip</code> level assets and navigating the portal.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                        <button onclick="showDetailView()" class="text-left bg-[#171d2f] hover:bg-[#1d253d] border border-[#323d5e] rounded-md p-4 transition">
+                            <div class="text-sky-200 font-semibold text-sm">Super Mario 64 Archive</div>
+                            <div class="text-xs text-slate-400 mt-1">View metadata, 759 entries, and download the zip.</div>
+                        </button>
+                        <button onclick="navigateTo('whatsnew')" class="text-left bg-[#171d2f] hover:bg-[#1d253d] border border-[#323d5e] rounded-md p-4 transition">
+                            <div class="text-sky-200 font-semibold text-sm">Modder Applications</div>
+                            <div class="text-xs text-slate-400 mt-1">See the latest thread in What's new.</div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== HOME VIEW ==================== -->
+            <div id="home-view" class="page-view hidden space-y-5">
+                <div class="bg-[#252b3b]/95 border border-[#323a52] rounded-md shadow-xl p-6 space-y-4 backdrop-blur-sm">
+                    <h1 class="text-2xl font-normal text-white tracking-tight">Welcome</h1>
+                    <p class="text-[14px] text-slate-300 max-w-2xl leading-relaxed">
+                        Browse and download the <strong class="text-white">Super Mario 64</strong> mod archive, check the latest threads in <strong class="text-white">What's new</strong>, or explore <strong class="text-white">Forums</strong> and <strong class="text-white">Wiki</strong>.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
+                        <button onclick="navigateTo('mods')" class="text-left bg-[#171d2f] hover:bg-[#1f2842] border border-[#344068] rounded-md p-4 transition">
+                            <div class="text-emerald-400 font-semibold text-sm">Mods</div>
+                            <div class="text-xs text-slate-400 mt-1">Download Super Mario 64.zip</div>
+                        </button>
+                        <button onclick="navigateTo('whatsnew')" class="text-left bg-[#171d2f] hover:bg-[#1f2842] border border-[#344068] rounded-md p-4 transition">
+                            <div class="text-sky-300 font-semibold text-sm">What's new</div>
+                            <div class="text-xs text-slate-400 mt-1">Moder apply thread & latest</div>
+                        </button>
+                        <button onclick="navigateTo('forums')" class="text-left bg-[#171d2f] hover:bg-[#1f2842] border border-[#344068] rounded-md p-4 transition">
+                            <div class="text-sky-300 font-semibold text-sm">Forums</div>
+                            <div class="text-xs text-slate-400 mt-1">Apply for Modder Status</div>
+                        </button>
+                        <button onclick="navigateTo('wiki')" class="text-left bg-[#171d2f] hover:bg-[#1f2842] border border-[#344068] rounded-md p-4 transition">
+                            <div class="text-sky-300 font-semibold text-sm">Wiki</div>
+                            <div class="text-xs text-slate-400 mt-1">Archive notes & guides</div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#12172a] border-t border-slate-800/80 py-4 px-6 text-xs text-slate-500">
+        <div class="max-w-[1200px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <span>Mods Portal</span>
+            <span>Ready for GitHub Pages · Single-file build</span>
+        </div>
+    </footer>
+
+    <script>
+        // Included level directories from Super Mario 64.zip
+        const LEVEL_DIRS = [
+            { name: 'bbh', desc: "Big Boo's Haunt" },
+            { name: 'bitdw', desc: 'Bowser in the Dark World' },
+            { name: 'bitfs', desc: 'Bowser in the Fire Sea' },
+            { name: 'bits', desc: 'Bowser in the Sky' },
+            { name: 'bob', desc: 'Bob-omb Battlefield' },
+            { name: 'bowser_1', desc: 'Bowser Arena 1' },
+            { name: 'bowser_2', desc: 'Bowser Arena 2' },
+            { name: 'bowser_3', desc: 'Bowser Arena 3' },
+            { name: 'castle_courtyard', desc: 'Castle Courtyard' },
+            { name: 'castle_grounds', desc: 'Castle Grounds' },
+            { name: 'ccm', desc: 'Cool, Cool Mountain' },
+            { name: 'cotmc', desc: 'Cavern of the Metal Cap' },
+            { name: 'ddd', desc: 'Dire, Dire Docks' },
+            { name: 'ending', desc: 'Ending Cutscene' },
+            { name: 'hmc', desc: 'Hazy Maze Cave' },
+            { name: 'jrb', desc: 'Jolly Roger Bay' },
+            { name: 'lll', desc: 'Lethal Lava Land' },
+            { name: 'pss', desc: "Princess's Secret Slide" }
+        ];
+
+        const dirGrid = document.getElementById('dir-grid');
+        const dirSearch = document.getElementById('dir-search');
+
+        function renderDirs(filter = '') {
+            const q = filter.trim().toLowerCase();
+            const matches = LEVEL_DIRS.filter(d =>
+                d.name.toLowerCase().includes(q) || d.desc.toLowerCase().includes(q)
+            );
+            dirGrid.innerHTML = matches.map(d => `
+                <div class="bg-[#161b2b] border border-[#2f3954] rounded px-2.5 py-2 flex items-start gap-2">
+                    <svg class="w-3.5 h-3.5 text-amber-400 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path d="M2 6a2 2 0 012-2h5l2 2h5a2 2 0 012 2v6a2 2 0 01-2 2H4a2 2 0 01-2-2V6z"/></svg>
+                    <div class="min-w-0">
+                        <div class="text-xs font-mono text-sky-200 truncate">levels/${d.name}/</div>
+                        <div class="text-[10px] text-slate-400 truncate">${d.desc}</div>
+                    </div>
+                </div>
+            `).join('') || '<div class="col-span-full text-xs text-slate-500 py-2 text-center">No matching level directories.</div>';
+        }
+        renderDirs();
+        dirSearch.addEventListener('input', (e) => renderDirs(e.target.value));
+
+        // Full-page view switching (List <-> Detail)
+        const modListView = document.getElementById('mod-list-view');
+        const modDetailView = document.getElementById('mod-detail-view');
+        const subnavLinks = document.getElementById('subnav-links');
+        const allPageViews = document.querySelectorAll('.page-view');
+        const topNavBtns = document.querySelectorAll('.top-nav-btn');
+
+        const SUBNAV_CONFIG = {
+            mods: [
+                { label: 'Latest reviews', action: "navigateTo('mods')" },
+                { label: 'Search mods', action: "document.getElementById('global-search').focus()" }
+            ],
+            whatsnew: [
+                { label: 'Featured content', action: "selectWnTab('featured')" },
+                { label: 'New posts', action: "selectWnTab('posts')" },
+                { label: 'New mods', action: "selectWnTab('newmods')" },
+                { label: 'Latest activity', action: "selectWnTab('activity')" }
+            ],
+            forums: [
+                { label: 'New posts', action: "navigateTo('whatsnew')" },
+                { label: 'Apply for Modder Status', action: "showThreadView()" }
+            ],
+            wiki: [
+                { label: 'Overview', action: "navigateTo('wiki')" },
+                { label: 'Super Mario 64 Archive', action: "showDetailView()" }
+            ],
+            home: [
+                { label: 'Mods', action: "navigateTo('mods')" },
+                { label: "What's new", action: "navigateTo('whatsnew')" },
+                { label: 'Forums', action: "navigateTo('forums')" }
+            ]
+        };
+
+        function setActiveTopNav(section) {
+            topNavBtns.forEach(btn => {
+                const isActive = btn.dataset.nav === section;
+                btn.classList.toggle('nav-active', isActive);
+                btn.classList.toggle('font-semibold', isActive);
+                btn.classList.toggle('font-medium', !isActive);
+                btn.classList.toggle('text-slate-300', !isActive);
+            });
+            const links = SUBNAV_CONFIG[section] || SUBNAV_CONFIG.mods;
+            subnavLinks.innerHTML = links.map(item =>
+                `<button onclick="${item.action}" class="text-slate-300 hover:text-sky-300 transition whitespace-nowrap">${item.label}</button>`
+            ).join('');
+        }
+
+        function hideAllViews() {
+            allPageViews.forEach(v => v.classList.add('hidden'));
+            modDetailView.classList.add('hidden');
+        }
+
+        function navigateTo(section) {
+            hideAllViews();
+            setActiveTopNav(section);
+            if (section === 'mods') {
+                modListView.classList.remove('hidden');
+            } else if (section === 'whatsnew') {
+                document.getElementById('whatsnew-view').classList.remove('hidden');
+            } else if (section === 'forums') {
+                document.getElementById('forums-view').classList.remove('hidden');
+            } else if (section === 'wiki') {
+                document.getElementById('wiki-view').classList.remove('hidden');
+            } else if (section === 'home') {
+                document.getElementById('home-view').classList.remove('hidden');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showDetailView() {
+            hideAllViews();
+            setActiveTopNav('mods');
+            modDetailView.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showListView() {
+            navigateTo('mods');
+        }
+
+        function showWarpDetailView() {
+            hideAllViews();
+            setActiveTopNav('mods');
+            document.getElementById('warp-detail-view').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showThreadView() {
+            hideAllViews();
+            setActiveTopNav('forums');
+            document.getElementById('thread-detail-view').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // What's new tab switching
+        const wnTabs = document.querySelectorAll('.wn-tab');
+        const wnCardTitle = document.getElementById('wn-card-title');
+        const wnThreadRow = document.getElementById('wn-thread-row');
+        const wnEmptyState = document.getElementById('wn-empty-state');
+
+        function selectWnTab(tabKey) {
+            navigateTo('whatsnew');
+            wnTabs.forEach(t => {
+                const isActive = t.dataset.wn === tabKey;
+                t.className = isActive
+                    ? 'wn-tab px-3.5 py-2.5 font-medium text-[#5eead4] border-b-2 border-[#4ade80] whitespace-nowrap transition'
+                    : 'wn-tab px-3.5 py-2.5 font-medium text-slate-300 hover:text-white border-b-2 border-transparent whitespace-nowrap transition';
+            });
+            if (tabKey === 'all' || tabKey === 'posts' || tabKey === 'activity') {
+                wnCardTitle.textContent = tabKey === 'activity' ? 'Latest activity' : 'Latest posts';
+                wnThreadRow.classList.remove('hidden');
+                wnEmptyState.classList.add('hidden');
+            } else {
+                wnCardTitle.textContent = tabKey === 'featured' ? 'Featured content' : tabKey === 'newmods' ? 'New mods' : 'Media';
+                wnThreadRow.classList.add('hidden');
+                wnEmptyState.classList.remove('hidden');
+            }
+        }
+
+        wnTabs.forEach(t => {
+            t.addEventListener('click', () => selectWnTab(t.dataset.wn));
+        });
+
+        // Mod Detail View tab switching
+        const detailTabs = document.querySelectorAll('.detail-tab');
+        const tabPanels = document.querySelectorAll('.tab-panel');
+        detailTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const target = tab.dataset.tab;
+                detailTabs.forEach(t => {
+                    t.className = 'detail-tab px-4 py-2.5 font-medium text-slate-300 hover:text-white border-b-2 border-transparent whitespace-nowrap transition';
+                });
+                tab.className = 'detail-tab px-4 py-2.5 font-medium text-[#5eead4] border-b-2 border-[#4ade80] whitespace-nowrap transition';
+                tabPanels.forEach(p => p.classList.add('hidden'));
+                document.getElementById('tab-' + target).classList.remove('hidden');
+            });
+        });
+
+        // Category filtering
+        const catButtons = document.querySelectorAll('.cat-btn');
+        const modRow = document.getElementById('sm64-mod-row');
+        const warpModRow = document.getElementById('warp-mod-row');
+        const emptyState = document.getElementById('empty-state');
+        const activeFilterLabel = document.getElementById('active-filter-label');
+        const modCountLabel = document.getElementById('mod-count-label');
+
+        function selectCategory(cat) {
+            catButtons.forEach(btn => {
+                const isActive = btn.dataset.cat === cat;
+                if (isActive) {
+                    btn.className = 'cat-btn w-full px-4 py-1.5 flex items-center justify-between text-white bg-sky-500/15 border-l-2 border-sky-400 font-medium transition';
+                } else {
+                    btn.className = 'cat-btn w-full px-4 py-1.5 flex items-center justify-between text-slate-300 hover:bg-white/5 hover:text-white transition';
+                }
+            });
+            activeFilterLabel.textContent = cat;
+            if (cat === 'Rom Hacks') {
+                modRow.classList.remove('hidden');
+                warpModRow.classList.add('hidden');
+                emptyState.classList.add('hidden');
+                if (modCountLabel) modCountLabel.textContent = 'Showing 1 of 2 mods';
+            } else if (cat === 'Administrative / Utility') {
+                modRow.classList.add('hidden');
+                warpModRow.classList.remove('hidden');
+                emptyState.classList.add('hidden');
+                if (modCountLabel) modCountLabel.textContent = 'Showing 1 of 2 mods';
+            } else {
+                modRow.classList.add('hidden');
+                warpModRow.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                if (modCountLabel) modCountLabel.textContent = 'Showing 0 of 2 mods';
+            }
+        }
+
+        catButtons.forEach(btn => {
+            btn.addEventListener('click', () => selectCategory(btn.dataset.cat));
+        });
+
+        // Global Search filter
+        document.getElementById('global-search').addEventListener('input', (e) => {
+            const q = e.target.value.trim().toLowerCase();
+            const matchSm64 = !q || 'super mario 64'.includes(q) || '???'.includes(q) || 'rom hacks'.includes(q);
+            const matchWarp = !q || 'level warp menu'.includes(q) || 'warps to levels.lua'.includes(q) || 'administrative / utility'.includes(q) || '???'.includes(q);
+            modRow.classList.toggle('hidden', !matchSm64);
+            warpModRow.classList.toggle('hidden', !matchWarp);
+            emptyState.classList.toggle('hidden', matchSm64 || matchWarp);
+            if (modCountLabel) {
+                const shown = (matchSm64 ? 1 : 0) + (matchWarp ? 1 : 0);
+                modCountLabel.textContent = `Showing ${shown} of 2 mods`;
+            }
+        });
+
+        // Filters dropdown toggle
+        const filtersBtn = document.getElementById('filters-btn');
+        const filtersMenu = document.getElementById('filters-menu');
+        filtersBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            filtersMenu.classList.toggle('hidden');
+        });
+        document.addEventListener('click', () => filtersMenu.classList.add('hidden'));
+
+        // Persistent download counter (does not block native file download)
+        const STORAGE_KEY = 'sm64_mod_downloads';
+        const listDownloadCount = document.getElementById('list-download-count');
+        const detailDownloadCount = document.getElementById('detail-download-count');
+
+        function getDownloadCount() {
+            const saved = parseInt(localStorage.getItem(STORAGE_KEY), 10);
+            return Number.isFinite(saved) && saved >= 1 ? saved : 1;
+        }
+
+        function renderDownloadCount(count) {
+            if (listDownloadCount) listDownloadCount.textContent = count;
+            if (detailDownloadCount) detailDownloadCount.textContent = count;
+        }
+
+        renderDownloadCount(getDownloadCount());
+
+        document.querySelectorAll('.download-trigger').forEach(link => {
+            link.addEventListener('click', () => {
+                const next = getDownloadCount() + 1;
+                localStorage.setItem(STORAGE_KEY, String(next));
+                renderDownloadCount(next);
+            });
+        });
+
+        // Persistent download counter for Level Warp Menu
+        const WARP_STORAGE_KEY = 'warp_mod_downloads';
+        const warpListDownloadCount = document.getElementById('warp-list-download-count');
+        const warpDetailDownloadCount = document.getElementById('warp-detail-download-count');
+
+        function getWarpDownloadCount() {
+            const saved = parseInt(localStorage.getItem(WARP_STORAGE_KEY), 10);
+            return Number.isFinite(saved) && saved >= 1 ? saved : 1;
+        }
+
+        function renderWarpDownloadCount(count) {
+            if (warpListDownloadCount) warpListDownloadCount.textContent = count;
+            if (warpDetailDownloadCount) warpDetailDownloadCount.textContent = count;
+        }
+
+        renderWarpDownloadCount(getWarpDownloadCount());
+
+        document.querySelectorAll('.warp-download-trigger').forEach(link => {
+            link.addEventListener('click', () => {
+                const next = getWarpDownloadCount() + 1;
+                localStorage.setItem(WARP_STORAGE_KEY, String(next));
+                renderWarpDownloadCount(next);
+            });
+        });
+    </script>
+</body>
+</html>
